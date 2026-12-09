@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capstone Project I34: Modelling Skin After Microneedling | Gabriel Piano</title>
+<meta name="description" content="ENGR 499 capstone: a staged 1D physics model of post-microneedling skin and a dissolvable nanofiber film, for NTP R&D Services.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html">Gabriel <span>Piano</span></a>
+  <ul>
+    <li><a class="tab" href="index.html">About Me</a></li>
+    <li><a class="tab" href="project.html" aria-current="page">Capstone Project</a></li>
+    <li><a class="tab" href="reflection.html">Reflection</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <p class="eyebrow">ENGR 499 Capstone · Team I34 · Sponsor: NTP R&amp;D Services Ltd.</p>
+  <h1>Predicting how skin heals under a dissolving film</h1>
+  <p class="lead">A staged, physics-based computer model that lets NTP compare dissolvable nanofiber film designs on freshly microneedled skin <em>before</em> making and bench-testing each one.</p>
+
+  <div class="tldr">
+    <div class="card"><div class="lbl">Why: the objective</div><h3>Cut trial-and-error</h3><p>Every new film design is currently made and tested by hand. NTP's existing model ignores water loss, heat, film dissolution and the effect of microneedling on skin.</p></div>
+    <div class="card"><div class="lbl">What: the outcome</div><h3>A design NTP selected</h3><p>We went from 3 modelling scopes to 3 design options to one client-approved concept with 19 testable requirements, a 15-risk register and a staged build plan.</p></div>
+    <div class="card"><div class="lbl">How: the process</div><h3>Scope, compare, stage</h3><p>Research, two client meetings, trade-off studies and peer review, plus a validation gate before each new layer of physics is added.</p></div>
+  </div>
+</div></header>
+
+<!-- ===================== THE PROBLEM ===================== -->
+<section class="alt"><div class="wrap grid-2" style="align-items:center">
+  <div>
+    <span class="kicker">The problem</span>
+    <h2>Microneedling opens the skin. The film changes how it closes.</h2>
+    <div class="plain"><b>In plain terms:</b> microneedling uses tiny needles to make microscopic holes in the skin's outer layer. NTP makes a thin patch of spun fibres that is placed on the skin afterwards and slowly dissolves, releasing its ingredients. We are building software that predicts how much water the skin loses, how hydrated it stays, and how fast the patch dissolves.</div>
+    <p>Open skin reseals in about <b>2 to 5 hours</b>. Covering it can stretch that to around <b>40 hours</b>. A film placed on treated skin therefore changes the very healing it is meant to support. No existing tool covers all of these effects together: the skin barrier, water loss, heat and a dissolving film.</p>
+  </div>
+  <figure>
+    <svg viewBox="0 0 520 330" role="img" aria-labelledby="f1t">
+      <title id="f1t">Cross-section of microneedled skin with a dissolving nanofiber film on top</title>
+      <defs>
+        <pattern id="fib" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="14" stroke="#e8a33d" stroke-width="2.2"/></pattern>
+        <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0f8b8d"/></marker>
+        <marker id="arc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e2725b"/></marker>
+      </defs>
+      <rect x="0" y="0" width="520" height="70" fill="#eef6fb"/>
+      <text x="16" y="24" font-size="13" fill="#3d5163" font-family="Inter">Air (ambient temperature, humidity)</text>
+      <rect x="40" y="70" width="440" height="26" fill="url(#fib)" stroke="#e8a33d"/>
+      <text x="488" y="88" font-size="12" fill="#9a6512" font-family="Inter" text-anchor="end"></text>
+      <rect x="0" y="96" width="520" height="38" fill="#f3d9c8"/>
+      <rect x="0" y="134" width="520" height="80" fill="#f6c9b6"/>
+      <rect x="0" y="214" width="520" height="116" fill="#eeb3a0"/>
+      <g fill="#fff" stroke="#c97f68" stroke-width="1.5">
+        <path d="M110,96 l10,0 l-5,70z"/><path d="M200,96 l10,0 l-5,70z"/><path d="M290,96 l10,0 l-5,70z"/><path d="M380,96 l10,0 l-5,70z"/>
+      </g>
+      <g stroke="#0f8b8d" stroke-width="2.2" fill="none" marker-end="url(#ar)">
+        <path d="M205,150 C205,120 230,100 250,40"/><path d="M385,150 C385,120 410,100 430,40"/>
+      </g>
+      <g stroke="#e2725b" stroke-width="2.2" fill="none" marker-end="url(#arc)">
+        <path d="M150,78 L150,180"/><path d="M330,78 L330,180"/>
+      </g>
+      <g font-family="Inter" font-size="13">
+        <text x="16" y="88" fill="#9a6512" font-weight="600">Dissolving nanofiber film</text>
+        <text x="16" y="120" fill="#7a3f2c">Stratum corneum (barrier)</text>
+        <text x="16" y="178" fill="#7a3f2c">Viable epidermis</text>
+        <text x="16" y="270" fill="#7a3f2c">Dermis</text>
+        <text x="258" y="44" fill="#0f8b8d" font-weight="600">water loss (TEWL)</text>
+        <text x="338" y="196" fill="#b4503b" font-weight="600">active ingredient</text>
+        <text x="96" y="318" fill="#7a3f2c" font-size="12">microchannels from microneedling (close over hours)</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 1. The system we model.</b> Microneedling leaves channels through the skin's barrier layer. Water escapes upward (teal) while the film's ingredient diffuses downward (coral). As the film absorbs moisture it dissolves, and as the channels close the barrier recovers. These processes all depend on one another, which is why they have to be modelled together. Schematic only, not to scale.</figcaption>
+  </figure>
+</div></section>
+
+<!-- ===================== EVOLUTION ===================== -->
+<section><div class="wrap">
+  <span class="kicker coral">How the design evolved</span>
+  <h2>From a vague brief to a client-approved concept</h2>
+  <p style="max-width:760px;color:var(--ink-2)">The brief NTP gave us was one sentence long. Each stage below narrowed it down using evidence, client feedback and a trade-off between how detailed the model is and how much data and computing time it needs.</p>
+
+  <!-- step 1 -->
+  <div class="step" style="margin-top:36px">
+    <div class="num">1</div>
+    <div class="grid-2">
+      <div>
+        <p class="eyebrow">Sep to Oct 2026 · Research</p>
+        <h3>Find the gap</h3>
+        <p>We reviewed NTP's in-house release model, published skin-transport and microneedle models, and the relevant regulations (Health Canada, ASME V&amp;V 40 for model credibility, EGBC ethics). We also interviewed a developer who had built a healthy-skin model. Every existing tool modelled <em>one</em> effect on <em>intact</em> skin. None of them coupled a damaged barrier with a dissolving film.</p>
+        <div class="decision"><b>Key decision:</b> the model is an engineering design tool and makes no clinical claims. That decision shaped how results will be labelled and reported.</div>
+      </div>
+      <figure>
+        <svg viewBox="0 0 460 250" role="img" aria-label="Coverage matrix of existing approaches">
+          <g font-family="Inter" font-size="11" fill="#3d5163">
+            <text x="150" y="22" text-anchor="middle" font-weight="600">Skin barrier</text>
+            <text x="235" y="22" text-anchor="middle" font-weight="600">Water loss</text>
+            <text x="315" y="22" text-anchor="middle" font-weight="600">Dissolving film</text>
+            <text x="400" y="22" text-anchor="middle" font-weight="600">Needled skin</text>
+            <text x="8" y="58">NTP release model</text><text x="8" y="98">Permeability models</text><text x="8" y="138">Occlusive film models</text><text x="8" y="178">Microneedle models</text>
+            <text x="8" y="222" font-weight="700" fill="#16324f">Our model (I34)</text>
+          </g>
+          <g>
+            <!-- rows: y centers 54,94,134,174,218 ; cols 150,235,315,400 -->
+            <circle cx="150" cy="54" r="9" fill="#dde5ec"/><circle cx="235" cy="54" r="9" fill="#dde5ec"/><circle cx="315" cy="54" r="9" fill="#dde5ec"/><circle cx="400" cy="54" r="9" fill="#dde5ec"/>
+            <circle cx="150" cy="94" r="9" fill="#0f8b8d"/><circle cx="235" cy="94" r="9" fill="#dde5ec"/><circle cx="315" cy="94" r="9" fill="#dde5ec"/><circle cx="400" cy="94" r="9" fill="#dde5ec"/>
+            <circle cx="150" cy="134" r="9" fill="#0f8b8d"/><circle cx="235" cy="134" r="9" fill="#0f8b8d"/><circle cx="315" cy="134" r="9" fill="#dde5ec"/><circle cx="400" cy="134" r="9" fill="#dde5ec"/>
+            <circle cx="150" cy="174" r="9" fill="#0f8b8d"/><circle cx="235" cy="174" r="9" fill="#dde5ec"/><circle cx="315" cy="174" r="9" fill="#dde5ec"/><circle cx="400" cy="174" r="9" fill="#0f8b8d"/>
+            <rect x="4" y="196" width="452" height="42" rx="8" fill="none" stroke="#e2725b" stroke-width="2"/>
+            <circle cx="150" cy="218" r="9" fill="#e2725b"/><circle cx="235" cy="218" r="9" fill="#e2725b"/><circle cx="315" cy="218" r="9" fill="#e2725b"/><circle cx="400" cy="218" r="9" fill="#e2725b"/>
+          </g>
+        </svg>
+        <figcaption><b>Figure 2. The gap we found.</b> Filled dots show which effects each existing approach captures. Each tool covers only part of the problem. Our model's target (coral row) is to couple all four for the first time.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <!-- step 2 -->
+  <div class="step">
+    <div class="num">2</div>
+    <div>
+      <p class="eyebrow">Oct 2026 · Client Meeting 1</p>
+      <h3>Pitch three modelling scopes</h3>
+      <p style="max-width:780px">We brought NTP three ways to frame the problem, from simplest to most detailed. I developed and presented <b>Scope 3</b>, a 2D unit cell that zooms in on a single microchannel. Because the channels form a regular grid, one channel and its share of the surrounding skin can stand in for the whole treated patch.</p>
+      <figure style="margin-top:16px">
+        <svg viewBox="0 0 900 230" role="img" aria-label="Three modelling scopes compared">
+          <g font-family="Inter">
+            <!-- scope 1 -->
+            <rect x="10" y="10" width="280" height="210" rx="12" fill="#f7f9fb" stroke="#dde5ec"/>
+            <text x="30" y="38" font-size="14" font-weight="700" fill="#16324f">Scope 1 · Staged framework</text>
+            <g transform="translate(40,60)">
+              <rect width="60" height="40" rx="6" fill="#e8a33d" opacity=".8"/><text x="30" y="25" font-size="11" text-anchor="middle" fill="#fff">film</text>
+              <rect x="80" width="60" height="40" rx="6" fill="#f3d9c8"/><text x="110" y="25" font-size="11" text-anchor="middle" fill="#7a3f2c">barrier</text>
+              <rect x="160" width="60" height="40" rx="6" fill="#eeb3a0"/><text x="190" y="25" font-size="11" text-anchor="middle" fill="#7a3f2c">tissue</text>
+              <path d="M62,20h16M142,20h16" stroke="#3d5163" stroke-width="2"/>
+            </g>
+            <text x="30" y="140" font-size="12.5" fill="#3d5163">Lumped compartments. Fast, but</text>
+            <text x="30" y="158" font-size="12.5" fill="#3d5163">no depth profiles.</text>
+            <!-- scope 2 -->
+            <rect x="310" y="10" width="280" height="210" rx="12" fill="#e7f5f4" stroke="#0f8b8d" stroke-width="2"/>
+            <text x="330" y="38" font-size="14" font-weight="700" fill="#16324f">Scope 2 · 1D transient PDE</text>
+            <g transform="translate(400,52)">
+              <rect width="100" height="14" fill="#e8a33d" opacity=".8"/><rect y="14" width="100" height="18" fill="#f3d9c8"/><rect y="32" width="100" height="26" fill="#f6c9b6"/><rect y="58" width="100" height="22" fill="#eeb3a0"/>
+              <path d="M-14,0v80" stroke="#16324f" stroke-width="2" marker-end="url(#ar)"/><text x="-20" y="44" font-size="11" fill="#16324f" text-anchor="end">depth</text>
+            </g>
+            <text x="330" y="158" font-size="12.5" fill="#3d5163">Layer-by-layer through depth.</text>
+            <text x="330" y="176" font-size="12.5" fill="#3d5163">Channels averaged into the barrier.</text>
+            <text x="330" y="205" font-size="12.5" font-weight="700" fill="#0f8b8d">✓ Direction NTP chose</text>
+            <!-- scope 3 -->
+            <rect x="610" y="10" width="280" height="210" rx="12" fill="#f7f9fb" stroke="#dde5ec"/>
+            <text x="630" y="38" font-size="14" font-weight="700" fill="#16324f">Scope 3 · 2D unit cell (mine)</text>
+            <g transform="translate(690,52)">
+              <rect width="120" height="80" fill="#f6c9b6"/><rect width="120" height="12" fill="#e8a33d" opacity=".8"/>
+              <path d="M0,12 l8,0 l-4,46z" fill="#fff" stroke="#c97f68"/>
+              <path d="M4,12 v70" stroke="#16324f" stroke-dasharray="3 3"/><text x="-4" y="96" font-size="10.5" fill="#16324f">axis</text>
+              <path d="M120,0v80" stroke="#0f8b8d" stroke-width="3"/><text x="124" y="96" font-size="10.5" fill="#0f8b8d">mirror edge</text>
+            </g>
+            <text x="630" y="172" font-size="12.5" fill="#3d5163">Resolves flow at the channel wall.</text>
+            <text x="630" y="190" font-size="12.5" fill="#3d5163">Needs data NTP doesn't have yet.</text>
+            <text x="630" y="208" font-size="12.5" font-weight="700" fill="#e2725b">Kept as Term 2 fallback</text>
+          </g>
+        </svg>
+        <figcaption><b>Figure 3. The three scopes we pitched, shown as early concept sketches.</b> NTP chose the 1D depth-wise approach (centre), which captures the physics that matters with the data that is actually available. My 2D unit cell was not selected. It is still written into the risk register as the fallback if averaging the channels into the barrier fails validation.</figcaption>
+      </figure>
+      <div class="decision" style="max-width:780px"><b>What changed and why:</b> the more detailed the model, the more measured parameters it needs, and microneedled skin and NTP's film have very few of them. The client cared more about being able to trust the numbers than about spatial detail.</div>
+    </div>
+  </div>
+
+  <!-- step 3 -->
+  <div class="step">
+    <div class="num">3</div>
+    <div class="grid-2">
+      <div>
+        <p class="eyebrow">13 Nov 2026 · Client Meeting 2</p>
+        <h3>Three design options and one decision</h3>
+        <p>Inside the 1D direction we specified three concrete designs and scored them against NTP's ranked priorities: <b>physical accuracy</b> first, then parameter quality, validation, sensitivity analysis and usability.</p>
+        <table class="mini">
+          <tr><th>Option</th><th>Idea</th><th>Verdict</th></tr>
+          <tr><td>1 Simplified</td><td>One well-mixed compartment per layer</td><td>Too crude: misses evaporative cooling</td></tr>
+          <tr><td>2 Complex</td><td>Fully coupled, hydration-dependent, fine mesh</td><td>Too data-hungry for now</td></tr>
+          <tr><td><b>3 Efficient coupled</b></td><td>Coarse multi-node layers, two-way heat and moisture coupling, film that dissolves with moisture</td><td><b>Selected by NTP</b></td></tr>
+        </table>
+      </div>
+      <figure>
+        <svg viewBox="0 0 440 300" role="img" aria-label="Trade-off plot of fidelity versus data and compute cost">
+          <g font-family="Inter">
+            <line x1="60" y1="250" x2="420" y2="250" stroke="#3d5163" stroke-width="1.5"/>
+            <line x1="60" y1="250" x2="60" y2="20" stroke="#3d5163" stroke-width="1.5"/>
+            <text x="240" y="285" font-size="13" fill="#3d5163" text-anchor="middle">Data and computing cost →</text>
+            <text x="22" y="140" font-size="13" fill="#3d5163" text-anchor="middle" transform="rotate(-90 22 140)">Physical fidelity →</text>
+            <rect x="200" y="20" width="220" height="110" fill="#e2725b" opacity=".08"/>
+            <text x="410" y="40" font-size="11.5" fill="#b4503b" text-anchor="end">data NTP can't supply yet</text>
+            <path d="M80,230 Q200,100 400,45" stroke="#dde5ec" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+            <circle cx="110" cy="200" r="14" fill="#dde5ec" stroke="#3d5163"/><text x="110" y="205" font-size="13" text-anchor="middle" font-weight="700" fill="#3d5163">1</text>
+            <circle cx="360" cy="56" r="14" fill="#dde5ec" stroke="#3d5163"/><text x="360" y="61" font-size="13" text-anchor="middle" font-weight="700" fill="#3d5163">2</text>
+            <circle cx="190" cy="105" r="18" fill="#0f8b8d"/><text x="190" y="111" font-size="15" text-anchor="middle" font-weight="700" fill="#fff">3</text>
+            <text x="214" y="160" font-size="12" fill="#0f8b8d" font-weight="600">sweet spot: core coupled</text>
+            <text x="214" y="176" font-size="12" fill="#0f8b8d" font-weight="600">physics, fast enough for</text>
+            <text x="214" y="192" font-size="12" fill="#0f8b8d" font-weight="600">100s of sensitivity runs</text>
+          </g>
+        </svg>
+        <figcaption><b>Figure 4. Why Option 3 won (qualitative).</b> Option 2's extra fidelity sits in a region where the input data doesn't exist yet. Option 3 keeps the essential coupling and runs quickly enough for repeated design comparisons. Option 2's features can then be added in stages as NTP supplies measurements.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- step 4 -->
+  <div class="step">
+    <div class="num">4</div>
+    <div>
+      <p class="eyebrow">26 Nov 2026 · Design Brief</p>
+      <h3>Build it in stages, and gate each stage</h3>
+      <p style="max-width:780px">Adding all the physics at once would make errors impossible to trace. Instead, the model grows in four stages, and each one must be verified before the next is added. Click through the stages to see how the model domain grows.</p>
+      <div class="grid-2" style="margin-top:14px;align-items:start">
+        <figure>
+          <div class="stage-tabs" role="group" aria-label="Model stage">
+            <button data-s="1" aria-pressed="true">1 · Intact skin</button>
+            <button data-s="2" aria-pressed="false">2 · Microneedled</button>
+            <button data-s="3" aria-pressed="false">3 · + Film</button>
+            <button data-s="4" aria-pressed="false">4 · + Heat &amp; evaporation</button>
+          </div>
+          <svg viewBox="0 0 440 260" role="img" aria-label="Layered 1D model domain by stage">
+            <g font-family="Inter" font-size="12.5">
+              <g class="layer" data-min="4"><rect x="20" y="10" width="300" height="34" fill="#eef6fb" stroke="#b9d3e6" stroke-dasharray="4 3"/><text x="30" y="32" fill="#3d5163">Ambient air: evaporation and cooling</text></g>
+              <g class="layer" data-min="3"><rect x="20" y="48" width="300" height="34" fill="url(#fib)" stroke="#e8a33d"/><rect x="24" y="52" width="150" height="26" fill="#fff" opacity=".85"/><text x="30" y="70" fill="#9a6512" font-weight="600">Film: swells and dissolves</text></g>
+              <g><rect x="20" y="86" width="300" height="40" fill="#f3d9c8"/><text x="30" y="110" fill="#7a3f2c">Stratum corneum (barrier)</text>
+                <g class="layer" data-min="2"><path d="M230,86 l8,0 l-4,36z M270,86 l8,0 l-4,36z" fill="#fff" stroke="#c97f68"/></g></g>
+              <rect x="20" y="130" width="300" height="50" fill="#f6c9b6"/><text x="30" y="160" fill="#7a3f2c">Viable epidermis</text>
+              <rect x="20" y="184" width="300" height="56" fill="#eeb3a0"/><text x="30" y="216" fill="#7a3f2c">Dermis (fixed boundary)</text>
+              <g fill="#16324f"><circle cx="300" cy="106" r="3.5"/><circle cx="300" cy="145" r="3.5"/><circle cx="300" cy="165" r="3.5"/><circle cx="300" cy="200" r="3.5"/><circle cx="300" cy="225" r="3.5"/>
+                <g class="layer" data-min="3"><circle cx="300" cy="65" r="3.5"/></g></g>
+              <text x="336" y="140" fill="#16324f" font-size="11.5">● solver</text><text x="336" y="156" fill="#16324f" font-size="11.5">  nodes</text>
+            </g>
+          </svg>
+          <p class="stage-note" id="stageNote"></p>
+          <figcaption><b>Figure 5. Interactive: the staged 1D finite-volume domain.</b> Each stage adds one layer of physics to a model that has already been verified. The <b>Milestone 1 gate</b> sits between Stage 2 and Stage 3: the skin-only model has to reproduce published barrier recovery times (2 to 5 h open, about 40 h covered) before the film is added.</figcaption>
+        </figure>
+        <div>
+          <div class="card" style="margin-bottom:16px">
+            <h3>Feedback that changed the design</h3>
+            <p>Peer review of our draft found real problems. Each one led to a change:</p>
+            <ul style="color:var(--ink-2);font-size:15.5px;padding-left:20px;margin:8px 0 0">
+              <li><b>No pass/fail test against real data.</b> All our 1% targets only checked the code. We added a validation target tied to published barrier recovery times.</li>
+              <li><b>Build order contradicted itself across sections.</b> We unified it around requirement R10 and tagged every input with the stage that introduces it.</li>
+              <li><b>Evaluation criteria didn't match NTP's ranking.</b> We mapped each criterion to the client priority it serves.</li>
+            </ul>
+          </div>
+          <table class="mini card" style="padding:12px">
+            <tr><th>Spec</th><th>Target</th></tr>
+            <tr><td>R8 Mass conservation</td><td>&lt; 1 % error</td></tr>
+            <tr><td>R17 Mesh/time-step convergence</td><td>&lt; 1 % change in outputs</td></tr>
+            <tr><td>R7 Validation (Milestone 1)</td><td>Barrier recovery inside published range</td></tr>
+            <tr><td>R16 Sensitivity stability</td><td>Rank correlation ≥ 0.90, 95 % intervals</td></tr>
+            <tr><td>Runtime</td><td>&lt; 5 s per simulation run</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- step 5 -->
+  <div class="step" style="margin-bottom:0">
+    <div class="num">5</div>
+    <div class="grid-2">
+      <div>
+        <p class="eyebrow">Term 1 into Term 2 · Risk and V&amp;V</p>
+        <h3>My part: make the model trustworthy</h3>
+        <p>I co-wrote the project's risk assessment. It covers 15 technical, project and personal risks, each with a mitigation, a contingency and an owner. In Term 2 I co-lead <b>Work Package 5: Verification &amp; Validation</b>. That means checking the code solves its equations correctly, testing it against published data, and running the sensitivity and uncertainty analysis that tells NTP which film properties matter most.</p>
+        <div class="decision"><b>Critical risk I flagged:</b> if the skin-only model fails the Milestone 1 gate, all of Term 2 stalls. To guard against that, we verify the code before testing against real data, and we keep the 2D unit cell as a fallback.</div>
+      </div>
+      <figure>
+        <svg viewBox="0 0 420 300" role="img" aria-label="3 by 3 risk matrix">
+          <g font-family="Inter" font-size="12">
+            <text x="245" y="18" text-anchor="middle" fill="#3d5163" font-weight="600">Severity →</text>
+            <text x="18" y="160" text-anchor="middle" fill="#3d5163" font-weight="600" transform="rotate(-90 18 160)">Probability →</text>
+            <text x="135" y="40" text-anchor="middle" fill="#6b7f90">Low</text><text x="245" y="40" text-anchor="middle" fill="#6b7f90">Medium</text><text x="355" y="40" text-anchor="middle" fill="#6b7f90">High</text>
+            <text x="60" y="90" text-anchor="end" fill="#6b7f90">High</text><text x="60" y="170" text-anchor="end" fill="#6b7f90">Med</text><text x="60" y="250" text-anchor="end" fill="#6b7f90">Low</text>
+            <rect x="80" y="50" width="108" height="78" fill="#fbe9c9"/><rect x="190" y="50" width="108" height="78" fill="#f6c3b5"/><rect x="300" y="50" width="108" height="78" fill="#e2725b"/>
+            <rect x="80" y="130" width="108" height="78" fill="#dff0e5"/><rect x="190" y="130" width="108" height="78" fill="#fbe9c9"/><rect x="300" y="130" width="108" height="78" fill="#f6c3b5"/>
+            <rect x="80" y="210" width="108" height="78" fill="#dff0e5"/><rect x="190" y="210" width="108" height="78" fill="#dff0e5"/><rect x="300" y="210" width="108" height="78" fill="#fbe9c9"/>
+            <text x="245" y="94" text-anchor="middle" fill="#16324f" font-weight="700">T3</text>
+            <text x="354" y="86" text-anchor="middle" fill="#fff" font-weight="700">T1</text><text x="354" y="104" text-anchor="middle" fill="#fff" font-size="10.5">param. data</text>
+            <text x="245" y="166" text-anchor="middle" fill="#16324f" font-size="11.5">T4 T5 T6 T7</text><text x="245" y="182" text-anchor="middle" fill="#16324f" font-size="11.5">P1 P4 H1 H2</text>
+            <text x="354" y="166" text-anchor="middle" fill="#16324f" font-weight="700">T2</text><text x="354" y="182" text-anchor="middle" fill="#16324f" font-size="10.5">gate failure</text>
+            <text x="135" y="254" text-anchor="middle" fill="#16324f">P5</text>
+            <text x="354" y="246" text-anchor="middle" fill="#16324f" font-weight="700">P2 P3 H3</text><text x="354" y="262" text-anchor="middle" fill="#16324f" font-size="10.5">zero tolerance</text>
+          </g>
+        </svg>
+        <figcaption><b>Figure 6. The risk matrix I developed with Himmat Dhadli.</b> T = technical, P = project, H = personal. The top risks are missing parameter data (T1) and failing the validation gate (T2). The NDA, IP and "misread as a clinical claim" risks (P2, P3, H3) are unlikely, but they are treated as zero-tolerance because the consequences would be legal or ethical.</figcaption>
+      </figure>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===================== ROADMAP ===================== -->
+<section class="alt"><div class="wrap">
+  <span class="kicker">What's next</span>
+  <h2>Term 2 roadmap</h2>
+  <figure>
+    <svg viewBox="0 0 1000 170" role="img" aria-label="Term 2 timeline">
+      <g font-family="Inter" font-size="12.5">
+        <line x1="20" y1="70" x2="980" y2="70" stroke="#dde5ec" stroke-width="6" stroke-linecap="round"/>
+        <line x1="20" y1="70" x2="250" y2="70" stroke="#0f8b8d" stroke-width="6" stroke-linecap="round"/>
+        <g fill="#0f8b8d"><circle cx="40" cy="70" r="8"/><circle cx="150" cy="70" r="8"/><circle cx="250" cy="70" r="8"/></g>
+        <g fill="#fff" stroke="#16324f" stroke-width="2.5"><circle cx="360" cy="70" r="8"/><circle cx="470" cy="70" r="8"/><circle cx="590" cy="70" r="8"/><circle cx="710" cy="70" r="8"/><circle cx="830" cy="70" r="8"/><circle cx="950" cy="70" r="8"/></g>
+        <path d="M470,52 l9,-9 l9,9 l-9,9z" fill="#e2725b" transform="translate(-9,-6)"/>
+        <g fill="#16324f" text-anchor="middle">
+          <text x="40" y="104">Scopes</text><text x="40" y="120" fill="#6b7f90">Oct</text>
+          <text x="150" y="104">Option 3</text><text x="150" y="120" fill="#6b7f90">13 Nov</text>
+          <text x="250" y="104">Design brief</text><text x="250" y="120" fill="#6b7f90">26 Nov</text>
+          <text x="360" y="104">Intact skin + CDR</text><text x="360" y="120" fill="#6b7f90">Jan</text>
+          <text x="470" y="104" font-weight="700" fill="#b4503b">Milestone 1 gate</text><text x="470" y="120" fill="#6b7f90">Feb</text>
+          <text x="590" y="104">Film + transport</text><text x="590" y="120" fill="#6b7f90">Feb–Mar</text>
+          <text x="710" y="104">Heat–moisture</text><text x="710" y="120" fill="#6b7f90">Mar</text>
+          <text x="830" y="104">Sensitivity / UQ</text><text x="830" y="120" fill="#6b7f90">Mar–Apr</text>
+          <text x="950" y="104">Handover</text><text x="950" y="120" fill="#6b7f90">Apr</text>
+        </g>
+        <text x="20" y="30" fill="#0f8b8d" font-weight="600">● done (Term 1)</text><text x="160" y="30" fill="#16324f" font-weight="600">○ planned (Term 2)</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 7. Where the project stands.</b> Term 1 delivered a validated <em>design</em>: scope, requirements, risks and plan. Term 2 builds and verifies the MATLAB model one stage at a time and ends with a documented tool handed over to NTP. The Milestone 1 gate (coral) is the go/no-go point for adding the film.</figcaption>
+  </figure>
+  <p style="color:var(--muted);font-size:14px;margin-top:18px">Team I34: Aryan Arora, Gurnoor Chawla, Himmat Singh Dhadli, Gabriel Piano, Matteo Rispoli, Jahan Shah · Faculty coach: Prof. Fei Wang. Client data is confidential under NDA, so all figures here are schematic and built from published or non-proprietary information.</p>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Gabriel Piano · UBC Okanagan, Electrical Engineering (Biomedical) · AI tools assisted with site coding and layout; all content reflects my own experience and words.</span><span><a href="reflection.html">Read my reflection →</a></span></div></footer>
+
+<script>
+const notes={
+ 1:"Stage 1: intact skin only. Moisture diffuses through standard layers with constant temperature. This is the baseline every later stage is checked against.",
+ 2:"Stage 2: microneedling adds channels, modelled as a leakier barrier that recovers over hours. The Milestone 1 gate is here: recovery times must match published data.",
+ 3:"Stage 3: the nanofiber film is added on a moving boundary. It absorbs moisture, swells and dissolves, and releases the active ingredient (diffusion only).",
+ 4:"Stage 4: heat and moisture are coupled through evaporation at the surface, and ambient temperature and humidity become inputs."};
+const btns=document.querySelectorAll('.stage-tabs button');
+function setStage(s){btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==s));
+ document.querySelectorAll('.layer').forEach(l=>l.classList.toggle('off',+l.dataset.min>s));
+ document.getElementById('stageNote').textContent=notes[s];}
+btns.forEach(b=>b.addEventListener('click',()=>setStage(+b.dataset.s)));setStage(1);
+</script>
+</body></html>
