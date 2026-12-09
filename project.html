@@ -81,7 +81,7 @@
 <section><div class="wrap">
   <span class="kicker coral">How the design evolved</span>
   <h2>From a vague brief to a client-approved concept</h2>
-  <p style="max-width:760px;color:var(--ink-2)">The brief NTP gave us was one sentence long. Each stage below narrowed it down using evidence, client feedback and a trade-off between how detailed the model is and how much data and computing time it needs.</p>
+  <p style="max-width:760px;color:var(--ink-2)">NTP's original brief was broad. Each stage below narrowed it down using evidence, client feedback and a trade-off between how detailed the model is and how much data and computing time it needs.</p>
 
   <!-- step 1 -->
   <div class="step" style="margin-top:36px">
@@ -90,7 +90,7 @@
       <div>
         <p class="eyebrow">Sep to Oct 2026 · Research</p>
         <h3>Find the gap</h3>
-        <p>We reviewed NTP's in-house release model, published skin-transport and microneedle models, and the relevant regulations (Health Canada, ASME V&amp;V 40 for model credibility, EGBC ethics). We also interviewed a developer who had built a healthy-skin model. Every existing tool modelled <em>one</em> effect on <em>intact</em> skin. None of them coupled a damaged barrier with a dissolving film.</p>
+        <p>We reviewed NTP's in-house release model, published skin-transport and microneedle models, and the relevant regulations (Health Canada, ASME V&amp;V 40 for model credibility, EGBC ethics). Every existing tool modelled <em>one</em> effect on <em>intact</em> skin. None of them coupled a damaged barrier with a dissolving film.</p>
         <div class="decision"><b>Key decision:</b> the model is an engineering design tool and makes no clinical claims. That decision shaped how results will be labelled and reported.</div>
       </div>
       <figure>
@@ -123,7 +123,7 @@
     <div>
       <p class="eyebrow">Oct 2026 · Client Meeting 1</p>
       <h3>Pitch three modelling scopes</h3>
-      <p style="max-width:780px">We brought NTP three ways to frame the problem, from simplest to most detailed. I developed and presented <b>Scope 3</b>, a 2D unit cell that zooms in on a single microchannel. Because the channels form a regular grid, one channel and its share of the surrounding skin can stand in for the whole treated patch.</p>
+      <p style="max-width:780px">We brought NTP three ways to frame the problem, from simplest to most detailed. I presented <b>Scope 3</b>, a 2D unit cell that zooms in on a single microchannel. Because the channels form a regular grid, one channel and its share of the surrounding skin can stand in for the whole treated patch.</p>
       <figure style="margin-top:16px">
         <svg viewBox="0 0 900 230" role="img" aria-label="Three modelling scopes compared">
           <g font-family="Inter">
@@ -175,7 +175,7 @@
       <div>
         <p class="eyebrow">13 Nov 2026 · Client Meeting 2</p>
         <h3>Three design options and one decision</h3>
-        <p>Inside the 1D direction we specified three concrete designs and scored them against NTP's ranked priorities: <b>physical accuracy</b> first, then parameter quality, validation, sensitivity analysis and usability.</p>
+        <p>Inside the 1D direction we specified three concrete designs and compared them against NTP's ranked priorities: <b>physical accuracy</b> first, then parameter quality, validation, sensitivity analysis and usability.</p>
         <table class="mini">
           <tr><th>Option</th><th>Idea</th><th>Verdict</th></tr>
           <tr><td>1 Simplified</td><td>One well-mixed compartment per layer</td><td>Too crude: misses evaporative cooling</td></tr>
@@ -268,7 +268,7 @@
         <p class="eyebrow">Term 1 into Term 2 · Risk and V&amp;V</p>
         <h3>My part: make the model trustworthy</h3>
         <p>I co-wrote the project's risk assessment. It covers 15 technical, project and personal risks, each with a mitigation, a contingency and an owner. In Term 2 I co-lead <b>Work Package 5: Verification &amp; Validation</b>. That means checking the code solves its equations correctly, testing it against published data, and running the sensitivity and uncertainty analysis that tells NTP which film properties matter most.</p>
-        <div class="decision"><b>Critical risk I flagged:</b> if the skin-only model fails the Milestone 1 gate, all of Term 2 stalls. To guard against that, we verify the code before testing against real data, and we keep the 2D unit cell as a fallback.</div>
+        <div class="decision"><b>A high-priority risk I own:</b> if the skin-only model fails the Milestone 1 gate, all of Term 2 stalls. To guard against that, we verify the code before testing against real data, and we keep the 2D unit cell as a fallback.</div>
       </div>
       <figure>
         <svg viewBox="0 0 420 300" role="img" aria-label="3 by 3 risk matrix">
