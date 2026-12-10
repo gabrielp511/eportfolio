@@ -42,7 +42,8 @@
     <span class="kicker">The problem</span>
     <h2>Microneedling opens the skin. The film changes how it closes.</h2>
     <div class="plain"><b>In plain terms:</b> microneedling uses tiny needles to make microscopic holes in the skin's outer layer. NTP makes a thin patch of spun fibres that is placed on the skin afterwards and slowly dissolves, releasing its ingredients. We are building software that predicts how much water the skin loses, how hydrated it stays, and how fast the patch dissolves.</div>
-    <p>Open skin reseals in about <b>2 to 5 hours</b>. Covering it can stretch that to around <b>40 hours</b>. A film placed on treated skin therefore changes the barrier recovery it is meant to support. No existing tool covers all of these effects together: the skin barrier, water loss, heat and a dissolving film.</p>
+    <p>Open skin recovers its barrier within about <b>2 hours</b>. Covering it slows that to anywhere from <b>3 to 40 hours</b>, depending on the needles <a href="#ref1">[1]</a>. A film placed on treated skin therefore changes the barrier recovery it is meant to support. No existing tool covers all of these effects together: the skin barrier, water loss, heat and a dissolving film.</p>
+    <p id="ref1" style="font-size:13.5px;color:var(--muted)">[1] J. Gupta, H. S. Gill, S. N. Andrews and M. R. Prausnitz, "Kinetics of skin resealing after insertion of microneedles in human subjects," <i>J. Control. Release</i>, vol. 154, no. 2, pp. 148–155, 2011. <a href="https://doi.org/10.1016/j.jconrel.2011.05.021">doi:10.1016/j.jconrel.2011.05.021</a></p>
   </div>
   <figure>
     <svg style="--minw:480px" viewBox="0 0 520 330" role="img" aria-labelledby="f1t">
@@ -244,7 +245,7 @@
             </g>
           </svg>
           <p class="stage-note" id="stageNote" aria-live="polite"></p>
-          <figcaption><b>Figure 5. Interactive: the staged 1D finite-volume domain.</b> The skin is split into thin slices (finite volumes), and water and heat are balanced in each one. Each stage adds one layer of physics to a model that has already been verified. The <b>Milestone 1 gate</b> sits between Stage 2 and Stage 3: the skin-only model has to reproduce published barrier recovery times (2 to 5 h open, about 40 h covered) before the film is added.</figcaption>
+          <figcaption><b>Figure 5. Interactive: the staged 1D finite-volume domain.</b> The skin is split into thin slices (finite volumes), and water and heat are balanced in each one. Each stage adds one layer of physics to a model that has already been verified. The <b>Milestone 1 gate</b> sits between Stage 2 and Stage 3: the skin-only model has to reproduce published barrier recovery times (under 2 h open, 3 to 40 h covered <a href="#ref1">[1]</a>) before the film is added.</figcaption>
         </figure>
         <div>
           <div class="card" style="margin-bottom:16px">
